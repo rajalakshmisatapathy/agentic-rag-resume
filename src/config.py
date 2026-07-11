@@ -26,3 +26,5 @@ CHUNK_OVERLAP = 50
 # ── ChromaDB ───────────────────────────────────────────
 CHROMA_DIR        = BASE_DIR / "chroma_db"
 CHROMA_COLLECTION = "resumes"
+
+EMBEDDING_MODEL = "nomic-embed-text"
