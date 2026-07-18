@@ -17,7 +17,7 @@ PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 # ── LLM ────────────────────────────────────────────────
 GROQ_API_KEY   = os.getenv("GROQ_API_KEY")
 #OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-#LLM_MODEL      = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+LLM_MODEL      = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
 
 # ── Chunking ───────────────────────────────────────────
 CHUNK_SIZE    = 500
@@ -28,3 +28,4 @@ CHROMA_DIR        = BASE_DIR / "chroma_db"
 CHROMA_COLLECTION = "resumes"
 
 EMBEDDING_MODEL = "nomic-embed-text"
+
