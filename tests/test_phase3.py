@@ -3,7 +3,7 @@ from src.ingestion.text_cleaner import clean_parsed_pdf
 from src.ingestion.chunker import chunk_document
 from src.embeddings.embedder import embed_chunks
 
-result = extract_text_from_pdf("data/raw/Rajalakshmi Satapathy CV.pdf")
+result = extract_text_from_pdf("../data/raw/Rajalakshmi Satapathy CV.pdf")
 cleaned = clean_parsed_pdf(result)
 chunks = chunk_document(cleaned)
 

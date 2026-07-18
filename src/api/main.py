@@ -11,10 +11,21 @@ from src.vectorstore.chroma_store import store_chunks
 from src.agents.graph import run_agent
 from src.config import RAW_DIR
 
+from fastapi.middleware.cors import CORSMiddleware
+
+
+
 app = FastAPI(
     title="Agentic RAG Resume Q&A",
     description="Upload a resume and ask questions about the candidate.",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

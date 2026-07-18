@@ -5,7 +5,7 @@ from src.embeddings.embedder import embed_chunks, embed_query
 from src.vectorstore.chroma_store import store_chunks, query_collection
 
 # Ingest
-result  = extract_text_from_pdf("data/raw/Rajalakshmi Satapathy CV.pdf")
+result  = extract_text_from_pdf("../data/raw/Rajalakshmi Satapathy CV.pdf")
 cleaned = clean_parsed_pdf(result)
 chunks  = chunk_document(cleaned)
 chunks  = embed_chunks(chunks)

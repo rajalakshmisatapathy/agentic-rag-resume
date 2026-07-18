@@ -10,14 +10,17 @@ DATA_DIR = BASE_DIR / "data"
 RAW_DIR  = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 
-# Create dirs if they don't exist
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 # ── LLM ────────────────────────────────────────────────
 GROQ_API_KEY   = os.getenv("GROQ_API_KEY")
-#OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 LLM_MODEL      = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+
+# ── Embeddings ─────────────────────────────────────────
+EMBEDDING_MODEL = "nomic-embed-text"
 
 # ── Chunking ───────────────────────────────────────────
 CHUNK_SIZE    = 500
@@ -26,6 +29,3 @@ CHUNK_OVERLAP = 50
 # ── ChromaDB ───────────────────────────────────────────
 CHROMA_DIR        = BASE_DIR / "chroma_db"
 CHROMA_COLLECTION = "resumes"
-
-EMBEDDING_MODEL = "nomic-embed-text"
-

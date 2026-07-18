@@ -1,10 +1,10 @@
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
-from src.config import GROQ_API_KEY, LLM_MODEL
+from src.config import GROQ_API_KEY
 
 REFLECTION_PROMPT = """
 You are a quality checker for an HR assistant.
-Given a question, retrieved context, and a generated answer, 
+Given a question, retrieved context, and a generated answer,
 evaluate if the answer is grounded in the context.
 
 Question: {question}
@@ -21,7 +21,7 @@ Respond with JSON only in this format:
 
 
 def reflect_on_answer(question: str, context: str, answer: str) -> dict:
-    llm = ChatGroq(api_key=GROQ_API_KEY, model=LLM_MODEL)
+    llm = ChatGroq(api_key=GROQ_API_KEY, model="llama-3.1-8b-instant")
     prompt = ChatPromptTemplate.from_template(REFLECTION_PROMPT)
     chain = prompt | llm
     result = chain.invoke({
