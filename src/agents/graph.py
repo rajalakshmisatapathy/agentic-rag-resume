@@ -33,9 +33,9 @@ SYSTEM_MESSAGE = SystemMessage(content="""
 You are an expert HR assistant analyzing a candidate's resume.
 You have access to tools to retrieve information from the resume.
 Always use the available tools to find information before answering.
-Keep answers concise and factual.
-If you cannot find the information after using tools, say so clearly.
-Do not loop or retry more than 2 times.
+Give clean, direct answers only. 
+Do not mention tools, calculations, or your reasoning process in the answer.
+If you cannot find the information, say "This information is not available in the resume."
 """)
 
 
