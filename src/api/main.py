@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from pathlib import Path
 import shutil
 
+from src.retrieval.retriever import retrieve_and_answer
 from src.ingestion.pdf_parser import extract_text_from_pdf
 from src.ingestion.text_cleaner import clean_parsed_pdf
 from src.ingestion.chunker import chunk_document
@@ -62,11 +63,11 @@ async def ask_question(request: QuestionRequest):
     if not request.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
 
-    answer = run_agent(request.question)
+    result = retrieve_and_answer(request.question)
 
     return QuestionResponse(
         question=request.question,
-        answer=answer
+        answer=result["answer"]
     )
 
 

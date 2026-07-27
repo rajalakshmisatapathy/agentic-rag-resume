@@ -1,6 +1,5 @@
-from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
-from src.config import GROQ_API_KEY
+from src.llm_factory import get_llm
 
 REWRITE_PROMPT = """
 You are an expert at converting natural language questions into
@@ -17,7 +16,7 @@ Rewritten query:
 
 
 def rewrite_query(question: str) -> str:
-    llm = ChatGroq(api_key=GROQ_API_KEY, model="llama-3.1-8b-instant")
+    llm = get_llm()
     prompt = ChatPromptTemplate.from_template(REWRITE_PROMPT)
     chain = prompt | llm
     result = chain.invoke({"question": question})

@@ -1,12 +1,15 @@
 from langchain_ollama import OllamaEmbeddings
-from src.config import EMBEDDING_MODEL
+from src.config import EMBEDDING_MODEL, OLLAMA_HOST
 import logging
 
 logger = logging.getLogger(__name__)
 
 
 def get_embedder():
-    return OllamaEmbeddings(model=EMBEDDING_MODEL)
+    return OllamaEmbeddings(
+        model=EMBEDDING_MODEL,
+        base_url=OLLAMA_HOST
+    )
 
 
 def embed_chunks(chunks: list[dict]) -> list[dict]:

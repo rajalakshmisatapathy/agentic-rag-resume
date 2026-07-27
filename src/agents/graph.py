@@ -1,30 +1,30 @@
-from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
 from typing import TypedDict, Annotated
 import operator
+import logging
 
-from src.config import GROQ_API_KEY
+from src.llm_factory import get_llm
 from src.tools.resume_retriever import resume_retriever
 from src.tools.candidate_summary import candidate_summary
 from src.tools.skill_matcher import skill_matcher
 from src.tools.experience_calculator import experience_calculator
 
+logger = logging.getLogger(__name__)
 
 class AgentState(TypedDict):
     messages: Annotated[list, operator.add]
 
-
 tools = [resume_retriever, candidate_summary, skill_matcher, experience_calculator]
 
-llm = ChatGroq(api_key=GROQ_API_KEY, model="llama-3.1-8b-instant")
+llm = get_llm()
 llm_with_tools = llm.bind_tools(tools)
 
 SYSTEM_MESSAGE = SystemMessage(content="""
 You are an expert HR assistant analyzing a candidate's resume.
 You have access to tools to retrieve information from the resume.
-Always use the available tools to find information before answering.
+Use tools only ONCE per question — do not repeat tool calls.
 Give clean, direct answers only.
 Do not mention tools, calculations, or your reasoning process in the answer.
 If you cannot find the information, say "This information is not available in the resume."
@@ -60,7 +60,8 @@ def build_graph():
 
 def run_agent(question: str) -> str:
     graph = build_graph()
-    result = graph.invoke({
-        "messages": [HumanMessage(content=question)]
-    })
+    result = graph.invoke(
+        {"messages": [HumanMessage(content=question)]},
+        config={"recursion_limit": 6}
+    )
     return result["messages"][-1].content

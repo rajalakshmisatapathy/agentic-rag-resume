@@ -1,10 +1,9 @@
-from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from src.embeddings.embedder import embed_query
 from src.vectorstore.chroma_store import query_collection
 from src.retrieval.query_transformer import rewrite_query
 from src.agents.reflection import reflect_on_answer
-from src.config import GROQ_API_KEY
+from src.llm_factory import get_llm
 import logging
 
 logger = logging.getLogger(__name__)
@@ -41,7 +40,7 @@ def retrieve_and_answer(question: str, n_results: int = 3, section_filter: str =
         for c in chunks
     )
 
-    llm = ChatGroq(api_key=GROQ_API_KEY, model="llama-3.1-8b-instant")
+    llm = get_llm()
     prompt = ChatPromptTemplate.from_template(PROMPT_TEMPLATE)
     chain = prompt | llm
     response = chain.invoke({"context": context, "question": question})
