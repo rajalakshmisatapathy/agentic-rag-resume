@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:8000',
 });
 
 export const uploadResume = (file) => {
@@ -10,6 +10,6 @@ export const uploadResume = (file) => {
   return API.post('/upload', formData);
 };
 
-export const askQuestion = (question) => {
-  return API.post('/ask', { question });
+export const askQuestion = (question, signal) => {
+  return API.post('/ask', { question }, { signal });
 };

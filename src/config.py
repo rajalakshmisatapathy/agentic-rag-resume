@@ -18,6 +18,7 @@ GROQ_API_KEY   = os.getenv("GROQ_API_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 LLM_MODEL      = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
 
 # ── Embeddings ─────────────────────────────────────────
 EMBEDDING_MODEL = "nomic-embed-text"
@@ -29,3 +30,5 @@ CHUNK_OVERLAP = 50
 # ── ChromaDB ───────────────────────────────────────────
 CHROMA_DIR        = BASE_DIR / "chroma_db"
 CHROMA_COLLECTION = "resumes"
+
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")

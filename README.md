@@ -79,6 +79,21 @@ agentic-rag-resume/
 
 ## 🚀 Getting Started
 
+## 🔌 Ollama Configuration
+
+Ollama is used for generating embeddings locally. You have two options:
+
+### Option A: Ollama inside Docker (default)
+The `docker-compose.yml` includes an Ollama container. After starting, pull the model:
+```bash
+docker exec ollama ollama pull nomic-embed-text
+```
+
+### Option B: Use your local Ollama instance (recommended for development)
+If you already have Ollama running locally, skip the Ollama container and point the backend to your host machine instead.
+
+Update `OLLAMA_HOST` in your `.env`:
+
 ### Prerequisites
 
 - Python 3.13+

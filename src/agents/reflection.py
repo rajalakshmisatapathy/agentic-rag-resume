@@ -1,6 +1,5 @@
-from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
-from src.config import GROQ_API_KEY
+from src.llm_factory import get_llm
 
 REFLECTION_PROMPT = """
 You are a quality checker for an HR assistant.
@@ -21,7 +20,7 @@ Respond with JSON only in this format:
 
 
 def reflect_on_answer(question: str, context: str, answer: str) -> dict:
-    llm = ChatGroq(api_key=GROQ_API_KEY, model="llama-3.1-8b-instant")
+    llm = get_llm()
     prompt = ChatPromptTemplate.from_template(REFLECTION_PROMPT)
     chain = prompt | llm
     result = chain.invoke({
